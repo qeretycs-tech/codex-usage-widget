@@ -1,0 +1,29 @@
+# Build output
+bin/
+obj/
+artifacts/
+TestResults/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Local application state and credentials
+.env
+.env.*
+settings.json
+auth.json
+*.log
+
+# Never bundle or commit a Codex runtime
+codex.exe
+codex
+codex-runtime/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
