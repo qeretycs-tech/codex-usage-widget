@@ -60,4 +60,4 @@ jobs:
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" release-files/* --generate-notes --title "Codex Usage Widget ${GITHUB_REF_NAME}"
+        run: gh release create "${GITHUB_REF_NAME}" release-files/* --repo "${GITHUB_REPOSITORY}" --generate-notes --title "Codex Usage Widget ${GITHUB_REF_NAME}"
