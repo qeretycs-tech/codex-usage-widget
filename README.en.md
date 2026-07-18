@@ -2,56 +2,64 @@
 
 [简体中文](README.md) · Windows 10/11 · .NET 8 · MIT
 
-A lightweight Windows desktop widget for viewing Codex quota windows, reset times, and token usage trends.
+A Windows desktop widget for viewing Codex quota windows, reset times, and token usage trends.
 
 Developed by [九应](https://github.com/qeretycs-tech).
 
-![Codex Usage Widget](docs/screenshot.png)
+![Codex Usage Widget default interface](docs/screenshot.png)
 
 ## Highlights
 
-- Shows primary and secondary quota windows, usage percentages, and reset times.
-- Shows reset credits when the account provides them.
-- Shows lifetime, recent-day, seven-day, and fourteen-day token usage.
-- Adds a numeric Y axis, per-day hover details, and a highlighted current-day bar that refreshes every minute.
+- Displays Codex quota remaining/used percentages, reset time, and available reset credits.
+- Shows lifetime, latest-day, seven-day, and fourteen-day token trends.
 - Refreshes every minute and supports manual refresh.
-- Supports edge/corner resizing, maximize/restore, and persisted window bounds.
-- Includes four color palettes, live 0–100% background opacity, visible blur preview, and a Windows acrylic fallback.
-- Supports a local PNG, JPG, JPEG, or BMP image as a DIY background; selected images remain on the device.
-- Finds `codex.exe` through PATH, Microsoft Store locations, or a user-selected path.
-- Ships as a self-contained single-file app; users do not need to install .NET separately.
-- Communicates locally through Codex App Server and does not directly read, store, or upload login tokens.
+- Supports window dragging, edge/corner resizing, always-on-top, and animated edge auto-hide.
+- Provides a separately draggable gear settings window.
+- Applies unified opacity and glass-material controls to cards and action buttons.
+- Imports original PNG, JPEG, BMP, GIF, TIFF images and MP4, M4V, MOV, WMV, AVI, MPG, MPEG videos without recompression or transcoding.
+- Decodes images at native resolution while preserving aspect ratio; videos loop silently and pause while hidden or minimized.
+- Includes an explicit built-in default-background choice in the footer menu.
+- Offers one-click privacy mode and a global `Ctrl+Alt+H` shortcut.
+- Optionally hides private media when the window loses focus.
+- Enables Windows screen-capture exclusion by default.
+- Finds `codex.exe` automatically or lets the user select it from gear settings.
 
-## Requirements
+![Default background menu](docs/background-menu.png)
 
-- Windows 10 or Windows 11, x64 or ARM64.
-- A recent Codex installation signed in with a ChatGPT account.
-- A working Codex setup. API-key authentication may not expose ChatGPT plan quotas.
+## Download and install
 
-## Install
+1. Open [GitHub Releases](https://github.com/qeretycs-tech/codex-usage-widget/releases).
+2. Download `CodexUsageWidget-win-x64.zip` for most PCs or `win-arm64` for Windows on ARM.
+3. Extract the archive and run `CodexUsageWidget.exe`, or run `Install.cmd` for a per-user installation.
 
-Download the correct ZIP from GitHub Releases, extract it, and either run `CodexUsageWidget.exe` as a portable app or run `Install.cmd` for a per-user installation. Administrator privileges are not required.
+Release archives are self-contained single-file builds. Public community builds are not signed with a paid publicly trusted certificate, so Windows SmartScreen may warn. Verify the published SHA-256 checksum or build from source if preferred.
 
-Unsigned community applications may trigger Windows SmartScreen. Verify the published SHA-256 checksum or build from source if preferred.
+## Media and privacy
 
-Managed computers using WDAC or AppLocker may block unsigned executables completely. Those environments require administrator approval, a trusted code-signing certificate, or a local source build.
+- Selected background media is copied only to `%LOCALAPPDATA%\CodexUsageWidget\backgrounds` and is never uploaded.
+- Returning to the default background can optionally remove the app-managed copy; the original source file is never deleted.
+- Local settings, private media, Codex authentication files, and local signing certificates are excluded from the repository and releases.
+- Capture protection uses Windows window-display affinity. It covers common screenshot and screen-sharing tools, but not external cameras or specialized capture hardware.
+- Temporarily disable capture protection in gear settings when you intentionally need a screenshot.
 
-## Build
+The app communicates locally through `codex app-server --stdio`. It does not directly read or display login tokens from `~/.codex/auth.json` and does not open a public network listener. See [SECURITY.md](SECURITY.md).
+
+## Build from source
 
 Install the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), then run:
 
 ```powershell
 dotnet build .\CodexUsageWidget.sln -c Release
-.\scripts\Build-Release.ps1 -Version 1.0.0 -Runtime win-x64
+.\scripts\Build-Release.ps1 -Version 1.8.0 -Runtime win-x64
 ```
 
-The release script never downloads or bundles `codex.exe`.
+The build script never downloads or bundles `codex.exe`. Maintainers can launch `CodexUsageWidget.exe --demo` to render fictional data for public screenshots without exposing account usage.
 
-## Privacy
+## Requirements
 
-The app starts `codex app-server --stdio` locally and uses the user's existing Codex sign-in. It does not directly read `~/.codex/auth.json`, open a network listener, or transmit credentials. See [SECURITY.md](SECURITY.md).
-
-Window, theme, and Codex path preferences are stored under `%LOCALAPPDATA%\CodexUsageWidget`. A selected DIY background is copied into that local folder, capped at 25 MB, rendered locally, and never bundled into releases or uploaded by the app.
+- Windows 10 or Windows 11, x64 or ARM64.
+- A recent Codex installation signed in with a ChatGPT account.
+- Video compatibility depends on installed Windows codecs; H.264 MP4 is recommended.
 
 ## Disclaimer
 

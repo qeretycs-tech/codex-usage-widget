@@ -6,7 +6,6 @@ namespace CodexUsageWidget;
 public partial class App : Application
 {
     private Mutex? _singleInstance;
-    private bool _ownsSingleInstance;
 
     public App()
     {
@@ -25,7 +24,6 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         _singleInstance = new Mutex(true, "Local\\CodexUsageWidget-87D45B32-BCF8-44E5-8F9B-36E9BB488F4F", out var isFirstInstance);
-        _ownsSingleInstance = isFirstInstance;
         if (!isFirstInstance)
         {
             MessageBox.Show("Codex 用量悬浮窗已经在运行。", "Codex 用量", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -38,14 +36,8 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
-        if (_ownsSingleInstance)
-        {
-            _singleInstance?.ReleaseMutex();
-            _ownsSingleInstance = false;
-        }
-
+        _singleInstance?.ReleaseMutex();
         _singleInstance?.Dispose();
-        _singleInstance = null;
         base.OnExit(e);
     }
 }

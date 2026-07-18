@@ -11,12 +11,10 @@ public sealed record DailyTokenUsage(
 
 public sealed record UsageSnapshot(
     string AccountPlan,
-    string? CodexVersion,
     QuotaWindow? PrimaryQuota,
     QuotaWindow? SecondaryQuota,
     int AvailableResetCredits,
     long LifetimeTokens,
     long PeakDailyTokens,
     int CurrentStreakDays,
-    bool UsageHistoryAvailable,
     IReadOnlyList<DailyTokenUsage> DailyUsage);
