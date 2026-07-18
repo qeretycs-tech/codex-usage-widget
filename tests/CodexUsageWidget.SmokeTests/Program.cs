@@ -12,9 +12,8 @@ try
     }
 
     Console.WriteLine("OK: Codex app-server connection and quota parsing succeeded.");
-    Console.WriteLine($"Codex: {snapshot.CodexVersion ?? "version unavailable"}");
-    Console.WriteLine($"Detected via: {client.CodexSource ?? "unknown"}");
-    Console.WriteLine($"Usage history available: {snapshot.UsageHistoryAvailable}");
+    Console.WriteLine($"Plan: {snapshot.AccountPlan}");
+    Console.WriteLine($"Daily usage buckets: {snapshot.DailyUsage.Count}");
     return 0;
 }
 catch (Exception ex)

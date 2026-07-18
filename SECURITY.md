@@ -21,8 +21,10 @@ Include only the information needed to reproduce the problem:
 - The app communicates with a child `codex app-server --stdio` process using local standard input/output.
 - It does not expose a WebSocket or TCP listener.
 - It does not directly parse or copy Codex authentication files.
-- It stores the selected Codex executable path, window/theme preferences, and an optional user-selected background image under `%LOCALAPPDATA%\CodexUsageWidget`.
-- DIY background images are size-limited, decoded locally, and are never uploaded by the application.
+- It stores the selected Codex executable path, window/material preferences, and optional user-selected background media under `%LOCALAPPDATA%\CodexUsageWidget`.
+- DIY images and videos are copied byte-for-byte, rendered locally, and are never uploaded by the application.
+- Selecting the default background can optionally delete the app-managed media copy; the source file is never deleted.
+- Screen-capture exclusion uses the Windows `SetWindowDisplayAffinity` API. It helps with common Windows screenshots and screen-sharing tools, but cannot protect against external cameras or specialized capture hardware.
 - Release archives must not contain `codex.exe`, `.env`, `auth.json`, logs, or local settings.
 
 ## Trusting releases

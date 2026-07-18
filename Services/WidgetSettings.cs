@@ -6,16 +6,22 @@ namespace CodexUsageWidget.Services;
 public sealed class WidgetSettings
 {
     public string? CodexPath { get; set; }
+    public string? BackgroundImagePath { get; set; }
+    public string? BackgroundMediaPath { get; set; }
+    public string? BackgroundMediaKind { get; set; }
     public bool AlwaysOnTop { get; set; } = true;
-    public double WindowWidth { get; set; } = 560;
-    public double WindowHeight { get; set; } = 760;
-    public double? WindowLeft { get; set; }
-    public double? WindowTop { get; set; }
-    public string ThemeName { get; set; } = "deep-space";
-    public double GlassOpacity { get; set; } = 0.82;
+    public bool EdgeAutoHideEnabled { get; set; } = true;
+    public bool RevealOnHover { get; set; } = true;
+    public double GlassOpacity { get; set; } = 0.88;
+    public double CardOpacity { get; set; } = 0.78;
     public double BackgroundBlur { get; set; } = 16;
+    public double BackgroundImageOpacity { get; set; } = 1;
     public bool GlassEnabled { get; set; } = true;
-    public string? ThemeBackgroundPath { get; set; }
+    public bool PrivacyModeEnabled { get; set; }
+    public bool HideMediaWhenInactive { get; set; }
+    public bool CaptureProtectionEnabled { get; set; } = true;
+    public double WindowWidth { get; set; } = 520;
+    public double WindowHeight { get; set; } = 700;
 
     private static string SettingsDirectory => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -42,68 +48,7 @@ public sealed class WidgetSettings
 
     public void Save()
     {
-        try
-        {
-            Directory.CreateDirectory(SettingsDirectory);
-            var temporaryPath = SettingsPath + ".tmp";
-            File.WriteAllText(temporaryPath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
-            File.Move(temporaryPath, SettingsPath, overwrite: true);
-        }
-        catch
-        {
-            // A locked or read-only settings directory should not terminate the widget.
-        }
-    }
-
-    public static string ImportThemeBackground(string sourcePath)
-    {
-        var fileInfo = new FileInfo(sourcePath);
-        if (!fileInfo.Exists)
-        {
-            throw new FileNotFoundException("没有找到所选图片。", sourcePath);
-        }
-        if (fileInfo.Length > 25 * 1024 * 1024)
-        {
-            throw new InvalidOperationException("背景图片不能超过 25 MB。");
-        }
-
-        var extension = Path.GetExtension(sourcePath).ToLowerInvariant();
-        if (extension is not ".png" and not ".jpg" and not ".jpeg" and not ".bmp")
-        {
-            throw new InvalidOperationException("请选择 PNG、JPG、JPEG 或 BMP 图片。");
-        }
-
         Directory.CreateDirectory(SettingsDirectory);
-        var destination = Path.Combine(SettingsDirectory, "theme-background" + extension);
-        var sourceFullPath = Path.GetFullPath(sourcePath);
-        var destinationFullPath = Path.GetFullPath(destination);
-        if (string.Equals(sourceFullPath, destinationFullPath, StringComparison.OrdinalIgnoreCase))
-        {
-            return destinationFullPath;
-        }
-
-        var temporaryPath = destinationFullPath + ".importing";
-        File.Copy(sourceFullPath, temporaryPath, overwrite: true);
-
-        foreach (var oldPath in Directory.EnumerateFiles(SettingsDirectory, "theme-background.*"))
-        {
-            if (!string.Equals(oldPath, temporaryPath, StringComparison.OrdinalIgnoreCase))
-            {
-                File.Delete(oldPath);
-            }
-        }
-
-        File.Move(temporaryPath, destinationFullPath, overwrite: true);
-        return destinationFullPath;
-    }
-
-    public static void DeleteThemeBackground()
-    {
-        if (!Directory.Exists(SettingsDirectory)) return;
-
-        foreach (var path in Directory.EnumerateFiles(SettingsDirectory, "theme-background.*"))
-        {
-            File.Delete(path);
-        }
+        File.WriteAllText(SettingsPath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
     }
 }
